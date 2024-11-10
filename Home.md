@@ -22,9 +22,9 @@
 | EP-007        | Creación de miembros    | Crear un miembro con el nombre de un miembro ya existente | Al crear un miembro que tenga el mismo nombre que uno de los miembros ya existentes en el sitio, este debería ser creado satisfactoriamente y debe quedar registrado en la tabla de miembros. |
 | EP-008        | Creación de miembros    | Crear un miembro sin nombre | Al crear un miembro sin nombre, este debe guardarse satisfactoriamente, y en el listado debe salir su correo electrónico como su nombre. |
 | EP-009        | Creación de miembros    | Crear un miembro con un correo electrónico invalido | Al crear un miembro con un correo electrónico invalido, este debe no ser creado y no visualizarse en la lista. |
-| EP-0010        | Editar miembro    | Editar un miembro existente | Al editar un miembro existente, este debe ver sus cambios reflejados en la tabla de miembros |
-| EP-0011        | Editar miembro    | Editar miembro con correo electrónico repetido | Al editar un miembro existente con un correo electrónico de un miembro ya existente, la operación debe se rechazada y no reflejar los cambios en la tabla |
-| EP-0010        | Editar un miembro    | Editar miembro con un correo electrónico invalido | Al editar un miembro existente con un correo electrónico invalido, la operación debe ser rechazada y no reflejar estos cambios en la tabla. |
+| EP-010        | Editar miembro    | Editar un miembro existente | Al editar un miembro existente, este debe ver sus cambios reflejados en la tabla de miembros |
+| EP-011        | Editar miembro    | Editar miembro con correo electrónico repetido | Al editar un miembro existente con un correo electrónico de un miembro ya existente, la operación debe se rechazada y no reflejar los cambios en la tabla |
+| EP-010        | Editar un miembro    | Editar miembro con un correo electrónico invalido | Al editar un miembro existente con un correo electrónico invalido, la operación debe ser rechazada y no reflejar estos cambios en la tabla. |
 | EP-013        | Crear Página | Navegación hasta la página nueva | Tras crear una página nueva, se debe poder navegar a su url.  |
 | EP-014        | Crear Página | Aparición de la página en el menú de páginas del editor  | Tras crear una nueva página, esta debe aparecer en el menú del editor  |
 | EP-015        | Editar Página | Abrir la vista del editor | Al acceder a una página creada y seleccionar la opción editar, esta debe dirigir a la vista del editor |
