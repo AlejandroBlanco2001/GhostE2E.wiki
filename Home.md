@@ -18,11 +18,18 @@
 | EP-003        | Analíticas    | Incremento del contador de miembros al crear un nuevo miembro                       | Cuando el usuario administrador crea un miembro válido para su sitio, el contador en la gráfica de miembros debe incrementarse inmediatamente. |
 | EP-004        | Analíticas    | Incremento de filas en la tabla de posts al crear un nuevo post                     | Cuando el usuario administrador crea un nuevo post, la tabla de "Posts recientes" debe reflejar el nuevo registro con una fila adicional. |
 | EP-005        | Analíticas    | Aparición de la tabla de actividades al realizar una acción | Al crear un miembro en su sitio, el usuario administrador debe ver que se genera una acción en la tabla de "Actividades". |
+| EP-006        | Creación de miembros    | Crear un miembro | Al crear un miembro debe quedar registrado en la tabla de miembros del sitio. este debería ser creado de manera satisfactoria y debería verse en el listado de miembros. |
+| EP-007        | Creación de miembros    | Crear un miembro con el nombre de un miembro ya existente | Al crear un miembro que tenga el mismo nombre que uno de los miembros ya existentes en el sitio, este debería ser creado satisfactoriamente y debe quedar registrado en la tabla de miembros. |
+| EP-008        | Creación de miembros    | Crear un miembro sin nombre | Al crear un miembro sin nombre, este debe guardarse satisfactoriamente, y en el listado debe salir su correo electrónico como su nombre. |
+| EP-009        | Creación de miembros    | Crear un miembro con un correo electrónico invalido | Al crear un miembro con un correo electrónico invalido, este debe no ser creado y no visualizarse en la lista. |
+| EP-0010        | Editar miembro    | Editar un miembro existente | Al editar un miembro existente, este debe ver sus cambios reflejados en la tabla de miembros |
+| EP-0011        | Editar miembro    | Editar miembro con correo electrónico repetido | Al editar un miembro existente con un correo electrónico de un miembro ya existente, la operación debe se rechazada y no reflejar los cambios en la tabla |
+| EP-0010        | Editar un miembro    | Editar miembro con un correo electrónico invalido | Al editar un miembro existente con un correo electrónico invalido, la operación debe ser rechazada y no reflejar estos cambios en la tabla. |
 | EP-013        | Crear Página | Navegación hasta la página nueva | Tras crear una página nueva, se debe poder navegar a su url.  |
 | EP-014        | Crear Página | Aparición de la página en el menú de páginas del editor  | Tras crear una nueva página, esta debe aparecer en el menú del editor  |
 | EP-015        | Editar Página | Abrir la vista del editor | Al acceder a una página creada y seleccionar la opción editar, esta debe dirigir a la vista del editor |
 | EP-016        | Editar Página | Agregar contenido a la página | Tras incluir contenido en la página (título y párrafo de prueba) este este debe aparecer en la nueva página  |
-| EP-017        | Editar Página | Despublicar página  | Tras despublicar una página esta debe quedar marcada como un “borrador” en el menú de paginas  |
+| EP-017        | Editar Página | Des-publicar página  | Tras des-publicar una página esta debe quedar marcada como un “borrador” en el menú de paginas  |
 
 # Retro-alimentación de las herramientas
 ## Playwright
