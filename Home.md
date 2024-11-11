@@ -29,13 +29,11 @@
 | EP-013        | Crear Página | Navegación hasta la página nueva | Tras crear una página nueva, se debe poder navegar a su url.  |
 | EP-014        | Crear Página | Aparición de la página en el menú de páginas del editor  | Tras crear una nueva página, esta debe aparecer en el menú del editor  |
 | EP-015        | Editar Página | Abrir la vista del editor | Al acceder a una página creada y seleccionar la opción editar, esta debe dirigir a la vista del editor |
-| EP-016        | Editar Página | Agregar contenido a la página | Tras incluir contenido en la página (título y párrafo de prueba) este este debe aparecer en la nueva página  |
-| EP-017        | Editar Página | Des-publicar página  | Tras des-publicar una página esta debe quedar marcada como un “borrador” en el menú de paginas  |
-| EP-018 | Crear nuevo tag | Crear un nuevo tag con un nombre válido | Se realiza la creación de un nuevo tag asignando solamente un nombre válido y este debe poder ser guardado de forma exitosa. |
-| EP-019 | Crear nuevo tag | Crear un nuevo tag con un nombre no válido | Se realiza el proceso de creación de un nuevo tag sin asignarle un nombre al mismo y se intenta guardar, esperando que la aplicación muestre que hay un error en la creación del tag. |
-| EP-020 | Crear nuevo tag | Crear un nuevo tag con una descripción no válida | Se realiza el proceso de creación de un tag, asignando un nombre válido y una descripción que supere el límite de caracteres permitidos, se espera que la aplicación indique que no se puede crear el tag. |
-| EP-021 | Crear nuevo tag | Crear un nuevo tag con un 'slug' no válido | Se realiza el proceso de creación de un tag, asignando un nombre válido y un 'slug' que supere el límite de caracteres permitidos, se espera que la aplicación indique que no se puede crear el tag. |
-| EP-022 | Crear nuevo tag | Crear un nuevo tag interno | Se realiza el proceso de creación de un tag interno para Ghost, con la información válida para su creación, se espera que el tag se liste en la sección que muestra el listado de tags internos. |
+| EP-016 | Crear nuevo tag | Crear un nuevo tag con un nombre válido | Se realiza la creación de un nuevo tag asignando solamente un nombre válido y este debe poder ser guardado de forma exitosa. |
+| EP-017 | Crear nuevo tag | Crear un nuevo tag con un nombre no válido | Se realiza el proceso de creación de un nuevo tag sin asignarle un nombre al mismo y se intenta guardar, esperando que la aplicación muestre que hay un error en la creación del tag. |
+| EP-018 | Crear nuevo tag | Crear un nuevo tag con una descripción no válida | Se realiza el proceso de creación de un tag, asignando un nombre válido y una descripción que supere el límite de caracteres permitidos, se espera que la aplicación indique que no se puede crear el tag. |
+| EP-019 | Crear nuevo tag | Crear un nuevo tag con un 'slug' no válido | Se realiza el proceso de creación de un tag, asignando un nombre válido y un 'slug' que supere el límite de caracteres permitidos, se espera que la aplicación indique que no se puede crear el tag. |
+| EP-020 | Crear nuevo tag | Crear un nuevo tag interno | Se realiza el proceso de creación de un tag interno para Ghost, con la información válida para su creación, se espera que el tag se liste en la sección que muestra el listado de tags internos. |
 
 
 # Retro-alimentación de las herramientas
