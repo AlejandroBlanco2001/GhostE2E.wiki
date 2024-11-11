@@ -5,7 +5,7 @@
 | Listado de paginas     | Se permite visualizar por medio de una tabla la cantidad de Pages creadas y su información básica (Titulo, autor, estado de publicación y cuando fue creada), ademas de tener filtros para ordenar y filtrar dicha tabla. |
 | Crear Miembro     | Se permite crear miembros de la página, estos son aquellos que están suscritos. Nos permite asignar los siguientes campos: Nombre (Formato de entrada de texto, no obligatorio), Correo (Formato de correo electrónico, obligatorio único), Etiquetas (Formato de texto, no obligatorio) y Nota (Formato de texto, máximo 500 caracteres, no obligatorio)Se permite crear miembros de la página, estos son aquellos que están |
 | Editar Miembro     | Se permite editar miembros de la página, estos son aquellos que están suscritos. Nos permite asignar los siguientes campos: Nombre (Formato de entrada de texto, no obligatorio), Correo (Formato de correo electrónico, obligatorio único), Etiquetas (Formato de texto, no obligatorio) y Nota (Formato de texto, máximo 500 caracteres, no obligatorio)Se permite crear miembros de la página, estos son aquellos que están |
-| Funcionalidad 5     | Descripción detallada de la funcionalidad 1                        |
+| Crear Tag    | Permite crear y gestionar la configuración de los Tags para clasificar diferentes recuros dentro de Ghost como, por ejemplo, una publicación.                        |
 | Funcionalidad 6     | Descripción detallada de la funcionalidad 1                        |
 
 
