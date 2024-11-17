@@ -10,6 +10,6 @@
 
 Enlace a las estrategias de prueba
 Estrategia de prueba para el presupuesto 1: 
-Estrategia de prueba para el presupuesto 2:https://uniandes-my.sharepoint.com/:w:/r/personal/i_blancoa_uniandes_edu_co/Documents/[EstrategiaPruebas-Propuesta2.docx](https://uniandes-my.sharepoint.com/:w:/r/personal/i_blancoa_uniandes_edu_co/Documents/EstrategiaPruebas-Propuesta2.docx?d=wc3fad139781648e2b79ad205270ad451&csf=1&web=1&e=SOHvHK)?d=wc3fad139781648e2b79ad205270ad451&csf=1&web=1&e=SOHvHK
+Estrategia de prueba para el presupuesto 2: https://uniandes-my.sharepoint.com/:w:/r/personal/i_blancoa_uniandes_edu_co/Documents/[EstrategiaPruebas-Propuesta2.docx](https://uniandes-my.sharepoint.com/:w:/r/personal/i_blancoa_uniandes_edu_co/Documents/EstrategiaPruebas-Propuesta2.docx?d=wc3fad139781648e2b79ad205270ad451&csf=1&web=1&e=SOHvHK)?d=wc3fad139781648e2b79ad205270ad451&csf=1&web=1&e=SOHvHK
 
 Enlace al vídeo de VRT:  
