@@ -48,4 +48,7 @@ En resumen, después de instalar los tipos a través de un tercero, Resemble.js 
 
 ## Playwright con Pixel Match
 
-Completar
+### Ajuste de las pruebas para ejecutarlas en la versión base (4.5) y la versión rc (5.96.0) de Ghost
+El primer punto que queremos destacar del ejercicio, fue el ajuste necesario en las pruebas para que se pudieran ejecutar en ambas versión de la APB sin problema, existian cambios evidentes entre ambas versiones en su estructura, no tanto a nivel funciona y de esos ajustes queremos resaltar lo siguiente:
+- Tanto para las pruebas en Playwright como las pruebas en Kraken, si se aplicaron correctamente los patrones estudiados en el curso, los ajustes necesarios se podía nabstraer en el Page Object, sin tener que modificar ninguno de los pasos de la prueba, facilitando bastante su ajuste y mantenimiento.
+- Fue importante tener un mecanismo que facilite la ejecución de las pruebas, sin importar la versión de la APB que se este utilizando, ya que esto favorece mucho las pruebas de regresión que se realizaron.
