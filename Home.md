@@ -15,4 +15,4 @@
 
 - Estrategia de prueba para el presupuesto 2: [Enlace](https://uniandes-my.sharepoint.com/:w:/g/personal/i_blancoa_uniandes_edu_co/ETnR-sMWeOJIt5rSBScK1FEB0OnQPoDcu1l1RySPSUUWmw?e=DRPQug)
 
-- Enlace al vídeo de VRT:  
+- Enlace al vídeo de VRT:  [Video VRT](https://www.youtube.com/watch?v=afOKidSAg0A)
