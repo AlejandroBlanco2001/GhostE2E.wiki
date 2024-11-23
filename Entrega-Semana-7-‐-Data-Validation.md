@@ -120,7 +120,7 @@ Cada test se ejecuta en una nueva página de Playwright, y se le pasa un objeto 
     }
 ```
 
-La función [getData]() se encarga de obtener los datos dependiendo del pool que se haya definido.
+La función [getData](https://github.com/AlejandroBlanco2001/GhostE2E/blob/05732e167b787726334d4ba781d14f3e52652d06/e2e-playwright/util/dataGenerator.ts#L713) se encarga de obtener los datos dependiendo del pool que se haya definido.
 
 ## Pools de datos
 
