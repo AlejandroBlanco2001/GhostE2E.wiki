@@ -204,106 +204,106 @@ Los siguientes son los escenarios de prueba solicitados
 - **[BUG]** Se refiere a un comportamiento inesperado del sistema (incidencias)
 - **Frontier:** Se refiere al límite de un campo
 
-| #   | Tool       | Pool    | Name                                         | Issue |
-| --- | ---------- | ------- | -------------------------------------------- | ----- |
-| 1   | Playwright | dynamic | Member: Empty All Fields (-)                 |       |
-| 2   | Playwright | random  | Member: Empty Name (+)                       |       |
-| 3   | Playwright | apriori | Member: Long Name (+)                        |       |
-| 4   | Playwright | dynamic | Member: Max Name (+)                         |       |
-| 5   | Playwright | random  | Member: Over Max Name (-)                    |       |
-| 6   | Playwright | apriori | Member: Short Name (+)                       |       |
-| 7   | Playwright | dynamic | Member: Emoji Name (+)                       |       |
-| 8   | Playwright | random  | Member: Empty Email (-)                      |       |
-| 9   | Playwright | apriori | Member: Normal Email (+)                     |       |
-| 10  | Playwright | dynamic | Member: [BUG] Long Email (-)                 |       |
-| 11  | Playwright | random  | Member: Invalid Email (-)                    |       |
-| 12  | Playwright | apriori | Member: No Top Level Domain Email (-)        |       |
-| 13  | Playwright | dynamic | Member: Emoji Email (-)                      |       |
-| 14  | Playwright | random  | Member: [BUG] Valid Emoji Email (+)          |       |
-| 15  | Playwright | apriori | Member: Consecutive Dots Email (-)           |       |
-| 16  | Playwright | dynamic | Member: First Dot Email (-)                  |       |
-| 17  | Playwright | random  | Member: Last Dot Email (-)                   |       |
-| 18  | Playwright | apriori | Member: [BUG] IP Email (-)                   |       |
-| 19  | Playwright | dynamic | Member: [BUG] IPv6 Email (-)                 |       |
-| 20  | Playwright | random  | Member: Quoted Starting Dot Email (+)        |       |
-| 21  | Playwright | apriori | Member: Quoted Ending Dot Email (+)          |       |
-| 22  | Playwright | dynamic | Member: Quoted Consecutive Dots Email (+)    |       |
-| 23  | Playwright | random  | Member: Quoted Banned Chars Email (+)        |       |
-| 24  | Playwright | apriori | Member: Quoted Whitespace Email (+)          |       |
-| 25  | Playwright | dynamic | Member: Normal Notes (+)                     |       |
-| 26  | Playwright | random  | Member: Empty Notes (+)                      |       |
-| 27  | Playwright | apriori | Member: Long Notes (-)                       |       |
-| 28  | Playwright | dynamic | Member: Note Less Than the limit (499) (+)   |       |
-| 29  | Playwright | random  | Member: Note Limit (500) (+)                 |       |
-| 30  | Playwright | apriori | Member: Note Above Limit (501) (-)           |       |
-| 31  | Playwright | dynamic | Member: Label (+)                            |       |
-| 32  | Playwright | random  | Member: Empty Label (+)                      |       |
-| 33  | Playwright | apriori | Member: Long Label at Limit (191) (+)        |       |
-| 34  | Playwright | dynamic | Member: Long Label Over Limit (192) (-)      |       |
-| 35  | Playwright | random  | Member: Many Labels (+)                      |       |
-| 36  | Playwright | apriori | Staff: Empty Name (-)                        |       |
-| 37  | Playwright | dynamic | Staff: Long Name (+)                         |       |
-| 38  | Playwright | random  | Staff: Max Name (+)                          |       |
-| 39  | Playwright | apriori | Staff: Over Max Name [truncated] (+)         |       |
-| 40  | Playwright | dynamic | Staff: Short Name (+)                        |       |
-| 41  | Playwright | random  | Staff: Emoji Name (+)                        |       |
-| 42  | Playwright | apriori | Staff: Empty Email (-)                       |       |
-| 43  | Playwright | dynamic | Staff: Invalid Email (-)                     |       |
-| 44  | Playwright | random  | Staff: No Top Level Domain Email (-)         |       |
-| 45  | Playwright | apriori | Staff: Emoji Email (-)                       |       |
-| 46  | Playwright | dynamic | Staff: Consecutive Dots Email (-)            |       |
-| 47  | Playwright | random  | Staff: First Dot Email (-)                   |       |
-| 48  | Playwright | apriori | Staff: Last Dot Email (-)                    |       |
-| 49  | Playwright | dynamic | Staff: [BUG] IP Email (-)                    |       |
-| 50  | Playwright | random  | Staff: [BUG] IPv6 Email (-)                  |       |
-| 51  | Playwright | apriori | Staff: Normal Bio (+)                        |       |
-| 52  | Playwright | dynamic | Staff: Empty Bio (+)                         |       |
-| 53  | Playwright | random  | Staff: Bio Less Than the limit (199) (+)     |       |
-| 54  | Playwright | apriori | Staff: Bio Limit (200) (+)                   |       |
-| 55  | Playwright | dynamic | Staff: Bio Above Limit (201) (-)             |       |
-| 56  | Playwright | random  | Staff: Normal Website (+)                    |       |
-| 57  | Playwright | apriori | Staff: Empty Website (+)                     |       |
-| 58  | Playwright | dynamic | Staff: Invalid Website (-)                   |       |
-| 59  | Playwright | random  | Staff: No Top Level Domain Website (-)       |       |
-| 60  | Playwright | apriori | Staff: Website Near Frontier (+)             |       |
-| 61  | Playwright | dynamic | Staff: Website Frontier (+)                  |       |
-| 62  | Playwright | random  | Staff: [BUG] Website Over Frontier (+)       |       |
-| 63  | Playwright | apriori | Staff: Normal Twitter (+)                    |       |
-| 64  | Playwright | dynamic | Staff: Empty Twitter (+)                     |       |
-| 65  | Playwright | random  | Staff: Short Twitter (+)                     |       |
-| 66  | Playwright | apriori | Staff: Twitter Near Frontier (14) (+)        |       |
-| 67  | Playwright | dynamic | Staff: Twitter Frontier (15) (+)             |       |
-| 68  | Playwright | random  | Staff: [BUG] Twitter Over Frontier (16) (+)  |       |
-| 69  | Playwright | apriori | Staff: Normal Facebook (+)                   |       |
-| 70  | Playwright | dynamic | Staff: Empty Facebook (+)                    |       |
-| 71  | Playwright | random  | Staff: [BUG] Facebook Over Frontier (50) (+) |       |
-| 72  | Playwright | apriori | Tag: Normal Tag (+)                          |       |
-| 73  | Playwright | dynamic | Tag: No Name Tag (-)                         |       |
-| 74  | Playwright | random  | Tag: Long Name Tag (+)                       |       |
-| 75  | Playwright | apriori | Tag: Name Near Frontier - 1 (189) (+)        |       |
-| 76  | Playwright | dynamic | Tag: Name Near Frontier (190) (+)            |       |
-| 77  | Playwright | random  | Tag: Name Frontier (191) (+)                 |       |
-| 78  | Playwright | apriori | Tag: Name Over Frontier (192) (-)            |       |
-| 79  | Playwright | dynamic | Tag: Only Name Tag (+)                       |       |
-| 80  | Playwright | random  | Tag: Color with $ Tag (-)                    |       |
-| 81  | Playwright | apriori | Tag: Color with No # Tag (+)                 |       |
-| 82  | Playwright | dynamic | Tag: Color with # Tag (-)                    |       |
-| 83  | Playwright | random  | Tag: [BUG] Three Digit Color Tag (-)         |       |
-| 84  | Playwright | apriori | Tag: Empty Color Tag (+)                     |       |
-| 85  | Playwright | dynamic | Tag: Invalid Color Tag (-)                   |       |
-| 86  | Playwright | random  | Tag: Normal Description Tag (+)              |       |
-| 87  | Playwright | apriori | Tag: Empty Description Tag (+)               |       |
-| 88  | Playwright | dynamic | Tag: Description Near Limit - 1 (498) (+)    |       |
-| 89  | Playwright | random  | Tag: Description Near Limit (499) (+)        |       |
-| 90  | Playwright | apriori | Tag: Description Limit (500) (+)             |       |
-| 91  | Playwright | dynamic | Tag: Description Over Limit (501) (-)        |       |
-| 92  | Playwright | random  | Tag: Normal Slug Tag (+)                     |       |
-| 93  | Playwright | apriori | Tag: Empty Slug Tag (+)                      |       |
-| 94  | Playwright | dynamic | Tag: Long Slug Tag (+)                       |       |
-| 95  | Playwright | random  | Tag: Slug Near Frontier - 1 (189) (+)        |       |
-| 96  | Playwright | apriori | Tag: Slug Near Frontier (190) (+)            |       |
-| 97  | Playwright | dynamic | Tag: Slug Frontier (191) (+)                 |       |
-| 98  | Playwright | random  | Tag: Slug Over Frontier (192) (-)            |       |
+| #   | Tool       | Pool    | Name                                         | Issue                                                              |
+| --- | ---------- | ------- | -------------------------------------------- | ------------------------------------------------------------------ |
+| 1   | Playwright | dynamic | Member: Empty All Fields (-)                 |                                                                    |
+| 2   | Playwright | random  | Member: Empty Name (+)                       |                                                                    |
+| 3   | Playwright | apriori | Member: Long Name (+)                        |                                                                    |
+| 4   | Playwright | dynamic | Member: Max Name (+)                         |                                                                    |
+| 5   | Playwright | random  | Member: Over Max Name (-)                    |                                                                    |
+| 6   | Playwright | apriori | Member: Short Name (+)                       |                                                                    |
+| 7   | Playwright | dynamic | Member: Emoji Name (+)                       |                                                                    |
+| 8   | Playwright | random  | Member: Empty Email (-)                      |                                                                    |
+| 9   | Playwright | apriori | Member: Normal Email (+)                     |                                                                    |
+| 10  | Playwright | dynamic | Member: [BUG] Long Email (-)                 | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/18) |
+| 11  | Playwright | random  | Member: Invalid Email (-)                    |                                                                    |
+| 12  | Playwright | apriori | Member: No Top Level Domain Email (-)        |                                                                    |
+| 13  | Playwright | dynamic | Member: Emoji Email (-)                      |                                                                    |
+| 14  | Playwright | random  | Member: [BUG] Valid Emoji Email (+)          | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/19) |
+| 15  | Playwright | apriori | Member: Consecutive Dots Email (-)           |                                                                    |
+| 16  | Playwright | dynamic | Member: First Dot Email (-)                  |                                                                    |
+| 17  | Playwright | random  | Member: Last Dot Email (-)                   |                                                                    |
+| 18  | Playwright | apriori | Member: [BUG] IP Email (-)                   | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/20) |
+| 19  | Playwright | dynamic | Member: [BUG] IPv6 Email (-)                 | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/21) |
+| 20  | Playwright | random  | Member: Quoted Starting Dot Email (+)        |                                                                    |
+| 21  | Playwright | apriori | Member: Quoted Ending Dot Email (+)          |                                                                    |
+| 22  | Playwright | dynamic | Member: Quoted Consecutive Dots Email (+)    |                                                                    |
+| 23  | Playwright | random  | Member: Quoted Banned Chars Email (+)        |                                                                    |
+| 24  | Playwright | apriori | Member: Quoted Whitespace Email (+)          |                                                                    |
+| 25  | Playwright | dynamic | Member: Normal Notes (+)                     |                                                                    |
+| 26  | Playwright | random  | Member: Empty Notes (+)                      |                                                                    |
+| 27  | Playwright | apriori | Member: Long Notes (-)                       |                                                                    |
+| 28  | Playwright | dynamic | Member: Note Less Than the limit (499) (+)   |                                                                    |
+| 29  | Playwright | random  | Member: Note Limit (500) (+)                 |                                                                    |
+| 30  | Playwright | apriori | Member: Note Above Limit (501) (-)           |                                                                    |
+| 31  | Playwright | dynamic | Member: Label (+)                            |                                                                    |
+| 32  | Playwright | random  | Member: Empty Label (+)                      |                                                                    |
+| 33  | Playwright | apriori | Member: Long Label at Limit (191) (+)        |                                                                    |
+| 34  | Playwright | dynamic | Member: Long Label Over Limit (192) (-)      |                                                                    |
+| 35  | Playwright | random  | Member: Many Labels (+)                      |                                                                    |
+| 36  | Playwright | apriori | Staff: Empty Name (-)                        |                                                                    |
+| 37  | Playwright | dynamic | Staff: Long Name (+)                         |                                                                    |
+| 38  | Playwright | random  | Staff: Max Name (+)                          |                                                                    |
+| 39  | Playwright | apriori | Staff: Over Max Name [truncated] (+)         |                                                                    |
+| 40  | Playwright | dynamic | Staff: Short Name (+)                        |                                                                    |
+| 41  | Playwright | random  | Staff: Emoji Name (+)                        |                                                                    |
+| 42  | Playwright | apriori | Staff: Empty Email (-)                       |                                                                    |
+| 43  | Playwright | dynamic | Staff: Invalid Email (-)                     |                                                                    |
+| 44  | Playwright | random  | Staff: No Top Level Domain Email (-)         |                                                                    |
+| 45  | Playwright | apriori | Staff: Emoji Email (-)                       |                                                                    |
+| 46  | Playwright | dynamic | Staff: Consecutive Dots Email (-)            |                                                                    |
+| 47  | Playwright | random  | Staff: First Dot Email (-)                   |                                                                    |
+| 48  | Playwright | apriori | Staff: Last Dot Email (-)                    |                                                                    |
+| 49  | Playwright | dynamic | Staff: [BUG] IP Email (-)                    | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/22) |
+| 50  | Playwright | random  | Staff: [BUG] IPv6 Email (-)                  | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/23) |
+| 51  | Playwright | apriori | Staff: Normal Bio (+)                        |                                                                    |
+| 52  | Playwright | dynamic | Staff: Empty Bio (+)                         |                                                                    |
+| 53  | Playwright | random  | Staff: Bio Less Than the limit (199) (+)     |                                                                    |
+| 54  | Playwright | apriori | Staff: Bio Limit (200) (+)                   |                                                                    |
+| 55  | Playwright | dynamic | Staff: Bio Above Limit (201) (-)             |                                                                    |
+| 56  | Playwright | random  | Staff: Normal Website (+)                    |                                                                    |
+| 57  | Playwright | apriori | Staff: Empty Website (+)                     |                                                                    |
+| 58  | Playwright | dynamic | Staff: Invalid Website (-)                   |                                                                    |
+| 59  | Playwright | random  | Staff: No Top Level Domain Website (-)       |                                                                    |
+| 60  | Playwright | apriori | Staff: Website Near Frontier (+)             |                                                                    |
+| 61  | Playwright | dynamic | Staff: Website Frontier (+)                  |                                                                    |
+| 62  | Playwright | random  | Staff: [BUG] Website Over Frontier (+)       | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/24) |
+| 63  | Playwright | apriori | Staff: Normal Twitter (+)                    |                                                                    |
+| 64  | Playwright | dynamic | Staff: Empty Twitter (+)                     |                                                                    |
+| 65  | Playwright | random  | Staff: Short Twitter (+)                     |                                                                    |
+| 66  | Playwright | apriori | Staff: Twitter Near Frontier (14) (+)        |                                                                    |
+| 67  | Playwright | dynamic | Staff: Twitter Frontier (15) (+)             |                                                                    |
+| 68  | Playwright | random  | Staff: [BUG] Twitter Over Frontier (16) (+)  | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/25) |
+| 69  | Playwright | apriori | Staff: Normal Facebook (+)                   |                                                                    |
+| 70  | Playwright | dynamic | Staff: Empty Facebook (+)                    |                                                                    |
+| 71  | Playwright | random  | Staff: [BUG] Facebook Over Frontier (50) (+) | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/26) |
+| 72  | Playwright | apriori | Tag: Normal Tag (+)                          |                                                                    |
+| 73  | Playwright | dynamic | Tag: No Name Tag (-)                         |                                                                    |
+| 74  | Playwright | random  | Tag: Long Name Tag (+)                       |                                                                    |
+| 75  | Playwright | apriori | Tag: Name Near Frontier - 1 (189) (+)        |                                                                    |
+| 76  | Playwright | dynamic | Tag: Name Near Frontier (190) (+)            |                                                                    |
+| 77  | Playwright | random  | Tag: Name Frontier (191) (+)                 |                                                                    |
+| 78  | Playwright | apriori | Tag: Name Over Frontier (192) (-)            |                                                                    |
+| 79  | Playwright | dynamic | Tag: Only Name Tag (+)                       |                                                                    |
+| 80  | Playwright | random  | Tag: Color with $ Tag (-)                    |                                                                    |
+| 81  | Playwright | apriori | Tag: Color with No # Tag (+)                 |                                                                    |
+| 82  | Playwright | dynamic | Tag: Color with # Tag (-)                    |                                                                    |
+| 83  | Playwright | random  | Tag: [BUG] Three Digit Color Tag (-)         | [Issue](https://github.com/AlejandroBlanco2001/GhostE2E/issues/27) |
+| 84  | Playwright | apriori | Tag: Empty Color Tag (+)                     |                                                                    |
+| 85  | Playwright | dynamic | Tag: Invalid Color Tag (-)                   |                                                                    |
+| 86  | Playwright | random  | Tag: Normal Description Tag (+)              |                                                                    |
+| 87  | Playwright | apriori | Tag: Empty Description Tag (+)               |                                                                    |
+| 88  | Playwright | dynamic | Tag: Description Near Limit - 1 (498) (+)    |                                                                    |
+| 89  | Playwright | random  | Tag: Description Near Limit (499) (+)        |                                                                    |
+| 90  | Playwright | apriori | Tag: Description Limit (500) (+)             |                                                                    |
+| 91  | Playwright | dynamic | Tag: Description Over Limit (501) (-)        |                                                                    |
+| 92  | Playwright | random  | Tag: Normal Slug Tag (+)                     |                                                                    |
+| 93  | Playwright | apriori | Tag: Empty Slug Tag (+)                      |                                                                    |
+| 94  | Playwright | dynamic | Tag: Long Slug Tag (+)                       |                                                                    |
+| 95  | Playwright | random  | Tag: Slug Near Frontier - 1 (189) (+)        |                                                                    |
+| 96  | Playwright | apriori | Tag: Slug Near Frontier (190) (+)            |                                                                    |
+| 97  | Playwright | dynamic | Tag: Slug Frontier (191) (+)                 |                                                                    |
+| 98  | Playwright | random  | Tag: Slug Over Frontier (192) (-)            |                                                                    |
 
 ### Escenarios de la semana 5 ajustados para pool de datos random
 | #   | Tool       | Pool   | Name                                           | Issue |
