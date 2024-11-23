@@ -1,0 +1,305 @@
+# Entrega Semana 7 ‐ Data Validation
+
+## Generación de los datos
+
+Para generar los datos se utilizaron esquemas definidos por nosotros en el objeto Scenario. Cada uno de estos escenarios tiene un título, un oráculo (respuesta esperada), el modelo o página que se va a testear y un conjunto de reglas que se aplican a los campos de los formularios. 
+
+```javascript
+    emptyAllFields: {
+        title: "Empty All Fields",
+        oracle: false,
+        data: {
+            name: { omit: true },
+            email: { omit: true },
+            notes: { omit: true },
+            labels: { omit: true },
+        },
+        model: 'member',
+    },
+```
+
+Este esquema por ejemplo, indica que se va a probar un formulario de miembros donde no se va a ingresar ningún dato. El oráculo es falso, ya que se espera que el sistema rechace el formulario.
+
+## Como se genera un dato a partir de un esquema
+
+```javascript
+export function getData({ pool, identifier }: { pool: DataPoolType, identifier: string }): Member | Staff | Tag {
+    ...
+    switch (pool) {
+        ...
+        case 'random':
+            if (config.model === 'member') {
+                data = {
+                    name: generateName(config.data.name || { once: true }),
+                    email: generateEmail(config.data.email || { once: true }),
+                    notes: generateNotes(config.data.notes || { once: true }),
+                    labels: generateLabels(config.data.labels || { omit: true }),
+                } as Member
+            }
+            ...
+            break;
+        default:
+            throw new Error('Unknown pool');
+    }
+    ...
+}
+```
+
+Para la legibilidad resumimos la función con un solo ejemplo. Como podemos ver en el código, se generan los datos dependiendo del pool que se haya definido. En este caso, si el pool es random, se generan los datos con la librería faker.
+
+```javascript
+function generateName(options: FieldOption): string {
+    let name = '';
+    if (options.kind === 'emoji') {
+        return '😀';
+    } else {
+        let generator = () => faker.person.firstName();
+        name = stringGenerator({
+            ...options,
+            generator,
+        });
+    }
+
+    return name;
+}
+```
+
+En el caso de los nombres, se generan nombres aleatorios con la librería faker. Si se define que el campo es de tipo emoji, se retorna un emoji específico.
+
+## Funcionamiento del sistema
+
+En el archivo [data.spec.ts](https://github.com/AlejandroBlanco2001/GhostE2E/blob/main/e2e-playwright/tests/data.spec.ts) se encuentra la ejecución de los escenarios. Se recorre el objeto Scenarios definido en [dataGenerator.ts](https://github.com/AlejandroBlanco2001/GhostE2E/blob/main/e2e-playwright/util/dataGenerator.ts) y se ejecuta un test por cada uno de los escenarios.
+
+```javascript
+    Object.entries(Scenarios).forEach(([identifier, scenario], index) => {
+    const pool = getNextDataPool();
+    const cookie: Cookie = { scenarios: [scenario], pool };
+
+    test(nameDataScenario(cookie, index + 1), async ({ page }, testinfo) => {
+        const config: ScenarioTestConfig = { page, testinfo, identifier, scenario };
+        await runScenario(config, cookie);
+        scenariosRun.push(cookie);
+    });
+    });
+
+```
+
+Cada test se ejecuta en una nueva página de Playwright, y se le pasa un objeto de configuración que contiene el escenario a ejecutar y el pool de datos a utilizar. 
+
+```javascript
+    async function executeScenario(config: ScenarioTestConfig, cookie: Cookie): Promise<boolean> {
+        const { page, testinfo, identifier, scenario } = config;
+        const { oracle, model } = scenario;
+
+        // Generate data for the scenario
+        const data = getData({ identifier, pool: cookie.pool });
+
+        if (model === 'member') {
+        const membersPage = new MembersPage(page, testinfo);
+        return await membersPage.createMemberDataValidation(data);
+
+        } else if (model === 'staff') {
+        const staffPage = new StaffPage(page, testinfo);
+        await staffPage.open();
+        let result = await staffPage.editStaff(data);
+
+        // Retry once if save fails to avoid weird bug
+        if (result === 2) result = await staffPage.editStaff(data);
+
+        if (result === 2) throw new Error('Failed to save staff data');
+        return result === 1;
+
+        } else if (model === 'tag') {
+        const tagPage = new TagPage(page, testinfo);
+        await tagPage.open();
+        return await tagPage.createTag(data);
+
+        } else {
+        throw new Error(`Unknown model: ${model}`);
+        }
+    }
+```
+
+La función [getData]() se encarga de obtener los datos dependiendo del pool que se haya definido.
+
+## Pools de datos
+
+Los pools de datos son los siguientes:
+
+### Apriori
+
+Los datos apriori son datos que se generan antes de la ejecución de los tests. Para esto se ejecuta el comando `npm run generate-pool` que genera un archivo [apriori.json](https://github.com/AlejandroBlanco2001/GhostE2E/blob/main/apriori.json) con los datos generados.
+
+Este archivo se genera con un seed específico siempre, para que los datos sean consistentes entre ejecuciones.
+
+```javascript
+    // Al llamarlo con node run generate-pool
+    if (require.main === module) {
+        generatePool(true, 23);
+    }
+
+    export function generatePool(write: boolean = true, seed?: number): DataPool {
+        ...
+    }
+```
+
+La función generatePool se valdrá de la función `getData()` para generar los datos.
+
+```javascript
+export function generatePool(write: boolean = true, seed?: number): DataPool {
+    if (seed) {
+        faker.seed(seed);
+    }
+    let pool: DataPool = {};
+    Object.entries(Scenarios).forEach(([identifier, _]) => {
+
+        let scenarioData: Array<Staff | Member> = [];
+        for (let i = 0; i < DATA_POOL_GEN_PER_SCENARIO; i++) {
+            scenarioData.push(getData({ pool: 'random', identifier: identifier }));
+        }
+        pool[identifier] = scenarioData;
+    });
+
+    if (write) {
+        writeFileSync(APRIORI_FILE, JSON.stringify(pool, null, 2));
+    }
+    return pool;
+}
+```
+
+Se genera un JSON con subconjuntos de datos, del tamaño definido por la constante `DATA_POOL_GEN_PER_SCENARIO`.
+
+```javascript
+    const DATA_POOL_GEN_PER_SCENARIO = 100;
+```
+
+Al momento de la ejecución, se selecciona un dato random de ese subconjunto del escenario para ejecutar el test.
+
+### Dynamic
+
+Los datos dinámicos son generados durante la ejecución de los tests. Para esto se llama a la misma función que se utiliza para generar los datos apriori, pero en este caso no definos un seed ni un archivo de salida.
+
+```javascript
+    DynamicPool = generatePool(false);
+```
+
+### Random
+
+Los datos aleatorios son generados por la librería faker. Se generan en el momento de la ejecución de los tests.
+
+## Escenarios
+
+Los siguientes son los escenarios de prueba solicitados
+
+### Glosario:
+- **Pool:** Tipo de estrategia de generación de datos
+  - **apriori:** Datos generados antes de la ejecución
+  - **dynamic:** Datos generados durante la ejecución 
+  - **random:** Datos generados aleatoriamente (faker)
+
+- **Member:** Formulario de creación de miembros
+- **Staff:** Formulario de creación de perfil de administrador
+- **Tag:** Formulario de creación de etiquetas
+- **(+ | -)** Se refiere a la respuesta esperada del sistema (Que el sistema acepte o rechace el dato)
+- **[BUG]** Se refiere a un comportamiento inesperado del sistema (incidencias)
+- **Frontier:** Se refiere al límite de un campo
+
+| #   | Tool       | Pool    | Name                                         | Issue |
+| --- | ---------- | ------- | -------------------------------------------- | ----- |
+| 1   | Playwright | dynamic | Member: Empty All Fields (-)                 |       |
+| 2   | Playwright | random  | Member: Empty Name (+)                       |       |
+| 3   | Playwright | apriori | Member: Long Name (+)                        |       |
+| 4   | Playwright | dynamic | Member: Max Name (+)                         |       |
+| 5   | Playwright | random  | Member: Over Max Name (-)                    |       |
+| 6   | Playwright | apriori | Member: Short Name (+)                       |       |
+| 7   | Playwright | dynamic | Member: Emoji Name (+)                       |       |
+| 8   | Playwright | random  | Member: Empty Email (-)                      |       |
+| 9   | Playwright | apriori | Member: Normal Email (+)                     |       |
+| 10  | Playwright | dynamic | Member: [BUG] Long Email (-)                 |       |
+| 11  | Playwright | random  | Member: Invalid Email (-)                    |       |
+| 12  | Playwright | apriori | Member: No Top Level Domain Email (-)        |       |
+| 13  | Playwright | dynamic | Member: Emoji Email (-)                      |       |
+| 14  | Playwright | random  | Member: [BUG] Valid Emoji Email (+)          |       |
+| 15  | Playwright | apriori | Member: Consecutive Dots Email (-)           |       |
+| 16  | Playwright | dynamic | Member: First Dot Email (-)                  |       |
+| 17  | Playwright | random  | Member: Last Dot Email (-)                   |       |
+| 18  | Playwright | apriori | Member: [BUG] IP Email (-)                   |       |
+| 19  | Playwright | dynamic | Member: Quoted Starting Dot Email (+)        |       |
+| 20  | Playwright | random  | Member: Quoted Ending Dot Email (+)          |       |
+| 21  | Playwright | apriori | Member: Quoted Consecutive Dots Email (+)    |       |
+| 22  | Playwright | dynamic | Member: [BUG] Quoted Banned Chars Email (-)  |       |
+| 23  | Playwright | random  | Member: Quoted Whitespace Email (+)          |       |
+| 24  | Playwright | apriori | Member: Normal Notes (+)                     |       |
+| 25  | Playwright | dynamic | Member: Empty Notes (+)                      |       |
+| 26  | Playwright | random  | Member: Long Notes (-)                       |       |
+| 27  | Playwright | apriori | Member: Note Less Than the limit (499) (+)   |       |
+| 28  | Playwright | dynamic | Member: Note Limit (500) (+)                 |       |
+| 29  | Playwright | random  | Member: Note Above Limit (501) (-)           |       |
+| 30  | Playwright | apriori | Member: Label (+)                            |       |
+| 31  | Playwright | dynamic | Member: Empty Label (+)                      |       |
+| 32  | Playwright | random  | Member: Long Label at Limit (191) (+)        |       |
+| 33  | Playwright | apriori | Member: Long Label Over Limit (192) (-)      |       |
+| 34  | Playwright | dynamic | Member: Many Labels (+)                      |       |
+| 35  | Playwright | random  | Staff: Empty Name (-)                        |       |
+| 36  | Playwright | apriori | Staff: Long Name (+)                         |       |
+| 37  | Playwright | dynamic | Staff: Max Name (+)                          |       |
+| 38  | Playwright | random  | Staff: Over Max Name [truncated] (+)         |       |
+| 39  | Playwright | apriori | Staff: Short Name (+)                        |       |
+| 40  | Playwright | dynamic | Staff: Emoji Name (+)                        |       |
+| 41  | Playwright | random  | Staff: Empty Email (-)                       |       |
+| 42  | Playwright | apriori | Staff: Invalid Email (-)                     |       |
+| 43  | Playwright | dynamic | Staff: No Top Level Domain Email (-)         |       |
+| 44  | Playwright | random  | Staff: Emoji Email (-)                       |       |
+| 45  | Playwright | apriori | Staff: Consecutive Dots Email (-)            |       |
+| 46  | Playwright | dynamic | Staff: First Dot Email (-)                   |       |
+| 47  | Playwright | random  | Staff: Last Dot Email (-)                    |       |
+| 48  | Playwright | apriori | Staff: [BUG] IP Email (-)                    |       |
+| 49  | Playwright | dynamic | Staff: [BUG] Quoted Banned Chars Email (-)   |       |
+| 50  | Playwright | random  | Staff: Normal Bio (+)                        |       |
+| 51  | Playwright | apriori | Staff: Empty Bio (+)                         |       |
+| 52  | Playwright | dynamic | Staff: Bio Less Than the limit (199) (+)     |       |
+| 53  | Playwright | random  | Staff: Bio Limit (200) (+)                   |       |
+| 54  | Playwright | apriori | Staff: Bio Above Limit (201) (-)             |       |
+| 55  | Playwright | dynamic | Staff: Normal Website (+)                    |       |
+| 56  | Playwright | random  | Staff: Empty Website (+)                     |       |
+| 57  | Playwright | apriori | Staff: Invalid Website (-)                   |       |
+| 58  | Playwright | dynamic | Staff: No Top Level Domain Website (-)       |       |
+| 59  | Playwright | random  | Staff: Website Near Frontier (+)             |       |
+| 60  | Playwright | apriori | Staff: Website Frontier (+)                  |       |
+| 61  | Playwright | dynamic | Staff: [BUG] Website Over Frontier (+)       |       |
+| 62  | Playwright | random  | Staff: Normal Twitter (+)                    |       |
+| 63  | Playwright | apriori | Staff: Empty Twitter (+)                     |       |
+| 64  | Playwright | dynamic | Staff: Short Twitter (+)                     |       |
+| 65  | Playwright | random  | Staff: Twitter Near Frontier (14) (+)        |       |
+| 66  | Playwright | apriori | Staff: Twitter Frontier (15) (+)             |       |
+| 67  | Playwright | dynamic | Staff: [BUG] Twitter Over Frontier (16) (+)  |       |
+| 68  | Playwright | random  | Staff: Normal Facebook (+)                   |       |
+| 69  | Playwright | apriori | Staff: Empty Facebook (+)                    |       |
+| 70  | Playwright | dynamic | Staff: [BUG] Facebook Over Frontier (50) (+) |       |
+| 71  | Playwright | random  | Tag: Normal Tag (+)                          |       |
+| 72  | Playwright | apriori | Tag: No Name Tag (-)                         |       |
+| 73  | Playwright | dynamic | Tag: Long Name Tag (+)                       |       |
+| 74  | Playwright | random  | Tag: Name Near Frontier - 1 (189) (+)        |       |
+| 75  | Playwright | apriori | Tag: Name Near Frontier (190) (+)            |       |
+| 76  | Playwright | dynamic | Tag: Name Frontier (191) (+)                 |       |
+| 77  | Playwright | random  | Tag: Name Over Frontier (192) (-)            |       |
+| 78  | Playwright | apriori | Tag: Only Name Tag (+)                       |       |
+| 79  | Playwright | dynamic | Tag: Color with $ Tag (-)                    |       |
+| 80  | Playwright | random  | Tag: Color with No # Tag (+)                 |       |
+| 81  | Playwright | apriori | Tag: Color with # Tag (-)                    |       |
+| 82  | Playwright | dynamic | Tag: [BUG] Three Digit Color Tag (-)         |       |
+| 83  | Playwright | random  | Tag: Empty Color Tag (+)                     |       |
+| 84  | Playwright | apriori | Tag: Invalid Color Tag (-)                   |       |
+| 85  | Playwright | dynamic | Tag: Normal Description Tag (+)              |       |
+| 86  | Playwright | random  | Tag: Empty Description Tag (+)               |       |
+| 87  | Playwright | apriori | Tag: Description Near Limit - 1 (498) (+)    |       |
+| 88  | Playwright | dynamic | Tag: Description Near Limit (499) (+)        |       |
+| 89  | Playwright | random  | Tag: Description Limit (500) (+)             |       |
+| 90  | Playwright | apriori | Tag: Description Over Limit (501) (-)        |       |
+| 91  | Playwright | dynamic | Tag: Normal Slug Tag (+)                     |       |
+| 92  | Playwright | random  | Tag: Empty Slug Tag (+)                      |       |
+| 93  | Playwright | apriori | Tag: Long Slug Tag (+)                       |       |
+| 94  | Playwright | dynamic | Tag: Slug Near Frontier - 1 (189) (+)        |       |
+| 95  | Playwright | random  | Tag: Slug Near Frontier (190) (+)            |       |
+| 96  | Playwright | apriori | Tag: Slug Frontier (191) (+)                 |       |
+| 97  | Playwright | dynamic | Tag: Slug Over Frontier (192) (-)            |       |
