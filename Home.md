@@ -8,6 +8,7 @@
 
 - [Entrega Semana 5](https://github.com/AlejandroBlanco2001/GhostE2E/wiki/Entrega-Semana-5-%E2%80%90-E2E)
 - [Entrega Semana 6](https://github.com/AlejandroBlanco2001/GhostE2E/wiki/Entrega-Semana-6-%E2%80%90-VRT)
+- [Entrega Semana 7](https://github.com/AlejandroBlanco2001/GhostE2E/wiki/Entrega-Semana-7-%E2%80%90-Data-Validation)
 
 # Enlace a las estrategias de prueba
 
