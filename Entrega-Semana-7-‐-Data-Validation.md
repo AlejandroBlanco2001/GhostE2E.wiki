@@ -303,3 +303,27 @@ Los siguientes son los escenarios de prueba solicitados
 | 95  | Playwright | random  | Tag: Slug Near Frontier (190) (+)            |       |
 | 96  | Playwright | apriori | Tag: Slug Frontier (191) (+)                 |       |
 | 97  | Playwright | dynamic | Tag: Slug Over Frontier (192) (-)            |       |
+
+### Escenarios de la semana 5 ajustados para pool de datos random
+| #   | Tool       | Pool   | Name                                           | Issue |
+| --- | ---------- | ------ | ---------------------------------------------- | ----- |
+| 98  | Playwright | random |                                                |       |
+| 99  | Playwright | random |                                                |       |
+| 100 | Playwright | random |                                                |       |
+| 101 | Playwright | random |                                                |       |
+| 102 | Playwright | random |                                                |       |
+| 103 | Playwright | random | Member: Create member normal (+)               |       |
+| 104 | Playwright | random | Member: Create two members with same name (+)  |       |
+| 105 | Playwright | random | Member: Create member without name (+)         |       |
+| 106 | Playwright | random | Member: Create member with invalid email (-)   |       |
+| 107 | Playwright | random | Member: Update member normal (+)               |       |
+| 108 | Playwright | random | Member: Update member with duplicate email (-) |       |
+| 109 | Playwright | random | Member: Update member with invalid email (-)   |       |
+| 110 | Playwright | random |                                                |       |
+| 111 | Playwright | random |                                                |       |
+| 112 | Playwright | random |                                                |       |
+| 113 | Playwright | random |                                                |       |
+| 114 | Playwright | random |                                                |       |
+| 115 | Playwright | random |                                                |       |
+| 116 | Playwright | random |                                                |       |
+| 117 | Playwright | random |                                                |       |
