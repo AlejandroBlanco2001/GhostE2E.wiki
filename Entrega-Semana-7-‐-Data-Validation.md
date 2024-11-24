@@ -343,8 +343,8 @@ Los siguientes son los escenarios de prueba solicitados
 | 130 | kraken | random |                |       |
 | 131 | kraken | random |                |       |
 | 132 | kraken | random |                |       |
-| 133 | kraken | random |                |       |
-| 134 | kraken | random |                |       |
-| 135 | kraken | random |                |       |
-| 136 | kraken | random |                |       |
-| 137 | kraken | random |                |       |
+| 133 | kraken | random | Verify create new @Tag (+)                     |       |
+| 134 | kraken | random | Verify @Tag should have a name (-)             |       |
+| 135 | kraken | random | Verify tag description limit (-)               |       |
+| 136 | kraken | random | Verify tag slug limit (-)                      |       |
+| 137 | kraken | random | Verify internal tag creation (+)               |       |
