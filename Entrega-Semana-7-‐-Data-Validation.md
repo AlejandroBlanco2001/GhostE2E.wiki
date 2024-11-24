@@ -323,8 +323,8 @@ Los siguientes son los escenarios de prueba solicitados
 | 110 | Playwright | random | Check new page are created                     |       |
 | 111 | Playwright | random | Check new page is visible in Pages Editor      |       |
 | 112 | Playwright | random | Check new page is visible in edition mode      |       |
-| 113 | Playwright | random | Verify create new @Tag                         |       |
-| 114 | Playwright | random | Verify @Tag should have a name                 |       |
-| 115 | Playwright | random | Verify tag description limit                   |       |
-| 116 | Playwright | random | Verify tag slug limit                          |       |
-| 117 | Playwright | random | Verify internal tag creation                   |       |
+| 113 | Playwright | random | Verify create new @Tag (+)                     |       |
+| 114 | Playwright | random | Verify @Tag should have a name (-)             |       |
+| 115 | Playwright | random | Verify tag description limit (-)               |       |
+| 116 | Playwright | random | Verify tag slug limit (-)                      |       |
+| 117 | Playwright | random | Verify internal tag creation (+)               |       |
