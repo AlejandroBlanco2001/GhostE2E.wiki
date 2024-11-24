@@ -305,29 +305,40 @@ Los siguientes son los escenarios de prueba solicitados
 | 97  | Playwright | dynamic | Tag: Slug Frontier (191) (+)                 |                                                                    |
 | 98  | Playwright | random  | Tag: Slug Over Frontier (192) (-)            |                                                                    |
 
-### Escenarios de la semana 5 ajustados para pool de datos random
+
+### Escenarios en Playwright de la semana 5 ajustados para pool de datos random
+
+Los escenarios en Playwiright de la semana 5 fueron adaptados a una estrategia de generación de datos aleatorios como se muestra en la siguiente descripción:
+
+ | # | Herramienta | Pool | Nombre | Descripción Datos Generados Aleatoriamente | 
+ | --|-------------|------|--------|--------------------------------------------|
+ | 99 | Playwright | Random | EP001 Given no page created, When I create a page, Then the page list should be updated with the new Page | Nombre de la página y párrafo de prueba de la página a crear | 
+ | 100 | Playwright | Random | EP002 Given the no page created, When I create 2 pages, Then the page list should be sorted by creation time | Ambas páginas se crean con nombres y datos generados aleatoreamente | 
+ | 101 | Playwright | Random | EP003 Given no members exist, When I create a member, Then the dashboard should show 1 member | Nombre, email y notas del nuevo miembro | 
+ | 102 | Playwright | Random | EP004 Given no post exists, When I create a new post, Then the post table should show 1 result | Título y contenido del post | 
+ | 103 | Playwright | Random | EP005 Given the dashboard is accessed, When I create a member, Then the activity log should contain a 'Created manually' action | Nombre, email y notas del nuevo miembro | 
+ | 104 | Playwright | Random | EP006 Create member | Nombre, email y notas del nuevo miembro | 
+ | 105 | Playwright | Random | EP007 Create member with same name | Nombre, email y notas de los nuevos miembros (el nombre se deja igual para ambos, por el propósito del test) | 
+ | 106 | Playwright | Random | EP008 Create member without name | Email y notas del nuevo miembro (se deja sin nombre, por el proposito del test) | 
+ | 107 | Playwright | Random | EP009 Create member with invalid email | Nombre y notas del nuevo miembro (se deja sin email, por el propósito del test) | 
+ | 108 | Playwright | Random | EP010 Edit member | Nombre, email y notas del nuevo miembro para su creación inicial y también para modificación despues de editar el miembro | 
+ | 109 | Playwright | Random | EP011 Edit member with duplicate email | Nombre, email y notas del nuevo miembro | 
+ | 110 | Playwright | Random | EP012 Edit member with invalid email | Nombre, email y notas del nuevo miembro para su creación inicial | 
+ | 111 | Playwright | Random | EP013 Check new page are created | Nombre de la página y párrafo de prueba de la página a crear | 
+ | 112 | Playwright | Random | EP014 Check new page is visible in Pages Editor | Nombre de la página y párrafo de prueba de la página a crear | 
+ | 113 | Playwright | Random | EP015 Check new page is visible in edition mode | Nombre de la página y párrafo de prueba de la página a crear | 
+ | 114 | Playwright | Random | EP016 - Verify create new @Tag | Nombre del nuevo Tag | 
+ | 115 | Playwright | Random | EP017 - Verify @Tag should have a name | Nombre y descripción del nuevo Tag | 
+ | 116 | Playwright | Random | EP018 - Verify tag description limit | Nombre y descripción (se genera extensa, por el propósito del test) | 
+ | 117 | Playwright | Random | EP019 - Verify tag slug limit | Nombre, descripción y Slug (se genera extenso, por el propósito del test) | 
+ | 118 | Playwright | Random | EP020 - Verify internal tag creation | Nombre del nuevo Tag | 
+
+
+### Escenarios en Kraken de la semana 5 ajustados para pool de datos random
+
+
 | #   | Tool       | Pool   | Name                                           | Issue |
 | --- | ---------- | ------ | ---------------------------------------------- | ----- |
-| 98  | Playwright | random |                                                |       |
-| 99  | Playwright | random |                                                |       |
-| 100 | Playwright | random |                                                |       |
-| 101 | Playwright | random |                                                |       |
-| 102 | Playwright | random |                                                |       |
-| 103 | Playwright | random | Member: Create member normal (+)               |       |
-| 104 | Playwright | random | Member: Create two members with same name (+)  |       |
-| 105 | Playwright | random | Member: Create member without name (+)         |       |
-| 106 | Playwright | random | Member: Create member with invalid email (-)   |       |
-| 107 | Playwright | random | Member: Update member normal (+)               |       |
-| 108 | Playwright | random | Member: Update member with duplicate email (-) |       |
-| 109 | Playwright | random | Member: Update member with invalid email (-)   |       |
-| 110 | Playwright | random | Check new page are created                     |       |
-| 111 | Playwright | random | Check new page is visible in Pages Editor      |       |
-| 112 | Playwright | random | Check new page is visible in edition mode      |       |
-| 113 | Playwright | random | Verify create new @Tag (+)                     |       |
-| 114 | Playwright | random | Verify @Tag should have a name (-)             |       |
-| 115 | Playwright | random | Verify tag description limit (-)               |       |
-| 116 | Playwright | random | Verify tag slug limit (-)                      |       |
-| 117 | Playwright | random | Verify internal tag creation (+)               |       |
 | 118 | kraken | random |                |       |
 | 119 | kraken | random |                |       |
 | 120 | kraken | random |                |       |
