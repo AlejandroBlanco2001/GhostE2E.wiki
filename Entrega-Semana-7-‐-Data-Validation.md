@@ -328,3 +328,23 @@ Los siguientes son los escenarios de prueba solicitados
 | 115 | Playwright | random | Verify tag description limit (-)               |       |
 | 116 | Playwright | random | Verify tag slug limit (-)                      |       |
 | 117 | Playwright | random | Verify internal tag creation (+)               |       |
+| 118 | kraken | random |                |       |
+| 119 | kraken | random |                |       |
+| 120 | kraken | random |                |       |
+| 121 | kraken | random |                |       |
+| 122 | kraken | random |                |       |
+| 123 | kraken | random |                |       |
+| 124 | kraken | random |                |       |
+| 125 | kraken | random |                |       |
+| 126 | kraken | random |                |       |
+| 127 | kraken | random |                |       |
+| 128 | kraken | random |                |       |
+| 129 | kraken | random |                |       |
+| 130 | kraken | random |                |       |
+| 131 | kraken | random |                |       |
+| 132 | kraken | random |                |       |
+| 133 | kraken | random |                |       |
+| 134 | kraken | random |                |       |
+| 135 | kraken | random |                |       |
+| 136 | kraken | random |                |       |
+| 137 | kraken | random |                |       |
