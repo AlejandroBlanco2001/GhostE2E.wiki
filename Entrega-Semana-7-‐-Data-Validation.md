@@ -336,26 +336,28 @@ Los escenarios en Playwiright de la semana 5 fueron adaptados a una estrategia d
 
 ### Escenarios en Kraken de la semana 5 ajustados para pool de datos random
 
+Los escenarios en Kraken de la semana 5 fueron adaptados a una estrategia de generación de datos aleatorios, como se muestra a continuación:
 
-| #   | Tool       | Pool   | Name                                           | Issue |
+
+
+| #   | Tool       | Pool   | Nombre                                           | Descripción Datos Generados Aleatoriamente |
 | --- | ---------- | ------ | ---------------------------------------------- | ----- |
-| 118 | kraken | random |                |       |
-| 119 | kraken | random |                |       |
-| 120 | kraken | random |                |       |
-| 121 | kraken | random |                |       |
-| 122 | kraken | random |                |       |
-| 123 | kraken | random |                |       |
-| 124 | kraken | random |                |       |
-| 125 | kraken | random |                |       |
-| 126 | kraken | random |                |       |
-| 127 | kraken | random |                |       |
-| 128 | kraken | random |                |       |
-| 129 | kraken | random |                |       |
-| 130 | kraken | random |                |       |
-| 131 | kraken | random |                |       |
-| 132 | kraken | random |                |       |
-| 133 | kraken | random | Verify create new @Tag (+)                     |       |
-| 134 | kraken | random | Verify @Tag should have a name (-)             |       |
-| 135 | kraken | random | Verify tag description limit (-)               |       |
-| 136 | kraken | random | Verify tag slug limit (-)                      |       |
-| 137 | kraken | random | Verify internal tag creation (+)               |       |
+|119|Kraken|Random|Create a new page and find it in editor|Nombre de la página y párrafo de prueba de la página a crear|
+|120|Kraken|Random|Create and edit a new page|Nombre de la página y párrafo de prueba de la página a crear|
+|121|Kraken|Random|Open a page to edit|Nombre de la página y párrafo de prueba de la página a crear|
+|122|Kraken|Random|Show dashboard with 1 member|Nombre, email y notas del nuevo miembro|
+|123|Kraken|Random|Show dashboard with manual action|Nombre, email y notas del nuevo miembro|
+|124|Kraken|Random|VRT Create memver invalid email|Nombre y notas del nuevo miembro|
+|125|Kraken|Random|VRT Create member with same name|Nombre, email y notas de los nuevos miembros (el nombre se deja igual para ambos, por el propósito del test)|
+|126|Kraken|Random|VRT Create member without name|Email y notas del nuevo miembro (se deja sin nombre, por el proposito del test)|
+|127|Kraken|Random|VRT Create member|Nombre, email y notas del nuevo miembro|
+|128|Kraken|Random|VRT create_tag_with_invalid_description|Nombre y descripción (se genera extensa, por el propósito del test)|
+|129|Kraken|Random|VRT create_tag_with_invalid_slug|Nombre, descripción y Slug (se genera extenso, por el propósito del test)|
+|130|Kraken|Random|VRT create_tag_without_name|Descripción del tag|
+|131|Kraken|Random|VRT create_valid_internal_tag|Nombre del nuevo Tag|
+|132|Kraken|Random|VRT create_valid_tag|Nombre del nuevo Tag|
+|133|Kraken|Random|VRT Edit member invalid email|Nombre y notas del nuevo miembro (se deja sin email, por el propósito del test)|
+|134|Kraken|Random|VRT Edit member with duplicate email|Nombre, email y notas del nuevo miembro|
+|135|Kraken|Random|VRT Edit member|Nombre, email y notas del nuevo miembro para su creación inicial y también para modificación despues de editar el miembro|
+
+
